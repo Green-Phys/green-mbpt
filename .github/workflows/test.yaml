@@ -42,7 +42,7 @@ jobs:
       - name: Run coverage
         run: |
           cd build;
-          lcov --ignore-errors source,source --capture --directory . --output-file coverage.info;
+          lcov --ignore-errors source,source,inconsistent,inconsistent --capture --directory . --output-file coverage.info;
           lcov --ignore-errors unused --remove coverage.info '/usr/*' --output-file coverage.info
           lcov --ignore-errors unused --remove coverage.info '/opt/ohpc/pub/compiler/*' --output-file coverage.info
           lcov --ignore-errors unused --remove coverage.info '*_deps*' --output-file coverage.info
