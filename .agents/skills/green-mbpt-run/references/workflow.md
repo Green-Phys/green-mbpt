@@ -26,9 +26,7 @@ matching CLI help. Options and file formats evolve across releases.
 
 For `examples/useful_scripts/nvnl_winter_analysis.py`, check the selected
 release's `--help` and the [Pesto spectral workflow](https://green-phys.org/docs/tutorials/mbanalysis/#spectra-from-a-checkpoint).
-For versions that support the interpolation options in
-[Green-MBTools PR #86](https://github.com/Green-Phys/green-mbtools/pull/86),
-verify the following before running.
+If the script supports `--interpolation`, verify the following before running.
 
 - Match `--input`, `--sim` and the required `--ir_file` to the same calculation.
   Use `--legacy-ir` only for the older IR file format.
