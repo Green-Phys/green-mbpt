@@ -64,19 +64,23 @@ jobs:
           ref: main  # important: checkout main, not the tag
           token: ${{ steps.generate-token.outputs.token }}
 
-      - name: Reset VERSION to development
-        run: echo "origin/main" > GREEN_RELEASE.txt
-      - name: Commit and push
+      - name: Reset VERSION to development via pull request
         run: |
           TAG_NAME=${GITHUB_REF#refs/tags/}
+          echo "origin/main" > GREEN_RELEASE.txt
+          if git diff --quiet -- GREEN_RELEASE.txt; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          BRANCH="chore/back-to-development-after-$TAG_NAME"
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
+          git checkout -b "$BRANCH"
           git add GREEN_RELEASE.txt
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Back to development after $TAG_NAME"
-            git push
-          fi
+          git commit -m "Back to development after $TAG_NAME"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Back to development after $TAG_NAME" \
+            --body "Automated reset of GREEN_RELEASE.txt to origin/main after the $TAG_NAME release. The ruleset on main blocks direct pushes, so this reset is delivered as a PR to merge."
         env:
           GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
