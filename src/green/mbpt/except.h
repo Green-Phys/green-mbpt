@@ -58,6 +58,11 @@ namespace green::mbpt {
   class mbpt_missing_high_symm_path : public std::runtime_error {
   public:
     explicit mbpt_missing_high_symm_path(const std::string& what) : std::runtime_error(what) {}
+  };  
+
+  class mbpt_invalid_truncation : public std::runtime_error {
+  public:
+    explicit mbpt_invalid_truncation(const std::string& what) : std::runtime_error(what) {}
   };
 
 }  // namespace green::mbpt
