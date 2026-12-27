@@ -42,7 +42,8 @@ If the script supports `--interpolation`, verify the following before running.
   `--bandpath` and `--bandpts`. Report mesh indices as such.
 - Confirm the requested projection with `--orth sao` (symmetric Löwdin,
   default), `--orth co` (canonical Löwdin) or `--orth mo` (canonical MOs).
-  For MOs, `--mo_range START STOP` uses a zero-based, stop-exclusive slice.
-  The default `0 -1` excludes the last MO from continuation.
+  With `--orth mo`, continuation includes all orbitals by default.
+  Use `--mo_range START STOP` for a zero-based, stop-exclusive slice.
+  For example, `--mo_range 0 -1` excludes the last MO.
 - Optional `--method {gw,gf2,seet}` only labels the orbital and traced HDF5
   outputs. Verify the actual method against the checkpoint provenance.
