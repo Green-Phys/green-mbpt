@@ -31,7 +31,7 @@ Use this skill for downstream workflows, not for changing `green-mbpt` itself.
 
 | Need | Reference |
 | --- | --- |
-| Component ownership and end-to-end workflow | [workflow](references/workflow.md) |
+| Component ownership, workflow and checkpoint spectra | [workflow](references/workflow.md) |
 | Releases, dependencies, CPU/GPU build | [build and releases](references/build-and-releases.md) |
 | Input/output structure and compatibility | [data contracts](references/data-contracts.md) |
 | Common wrong turns and human decisions | [pitfalls](references/pitfalls.md) |
